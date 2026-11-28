@@ -1,0 +1,30 @@
+{
+  "name": "prd2ue-wireflow-template",
+  "version": "0.9.0",
+  "private": true,
+  "description": "prd2ue v0.9: Reusable offline-ready UI-library-agnostic React 18 + TypeScript + Vite + React Flow v12 + Playwright template for UE/Wireflow projects.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:single": "SINGLEFILE=true vite build --outDir dist-single && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 node scripts/embed-manifest.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:g3": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 playwright test tests/g3-gates.spec.ts",
+    "test:e2e": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 playwright test"
+  },
+  "dependencies": {
+    "@xyflow/react": "12.12.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.8.3",
+    "vite": "6.4.6",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}
