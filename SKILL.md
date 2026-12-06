@@ -6,7 +6,7 @@ description: >-
 
 # prd2ue｜UE Wireflow 执行手册
 
-**版本**：v0.9 ｜ **作者**：renzexi
+**版本**：v0.9.1 ｜ **作者**：renzexi
 
 > **给首次使用的产品 / 非技术用户（30 秒速览）**
 > - **你需要准备什么**：已确认的 PRD / 需求文档；若涉及现有系统改造，把高清原图放进工作区 `参考资料/` 目录或**打成 `.zip` 压缩包**发给 AI（**不要在聊天窗直接发单张大图**，聊天平台常会压缩变糊）。
@@ -27,7 +27,6 @@ description: >-
 |---|---|---|
 | **Node.js (≥18) + Skill 内置纯骨架模板** (`./assets/react-wireflow/`) | **必选底座**：UI 无关最小底座（`react@18.3.1`、`@xyflow/react@12.12.1`、`vite@6.4.6`、`vite-plugin-singlefile@2.3.4`、`@playwright/test@1.65.1`），**不预装任何业务 UI 组件库**；内置 6 大原语、自动分轨、`#ue-ai-manifest` 与 `G3-01..G3-12` | 复制内置 `./assets/react-wireflow/` 到项目目录，优先用 `pnpm install`（复用全局 store、单机零重复占用），无 `pnpm` 时用 `npm install`（复用本地 npm 缓存） |
 | **Chromium 系浏览器**（自动复用本机 Chrome / Edge / Playwright 缓存） | **必选验收**：运行 `G3-01..G3-12` 自动化验收、离线 `file://` 检查与 `?grid=1` 特写截图 | 模板 `scripts/resolve-browser.mjs` 按顺序自动探测：`UE_BROWSER_PATH` / `UE_BROWSER_CHANNEL` → Playwright 已缓存 Chromium → 本机已安装的 Chrome → 本机已安装的 Edge；**均不存在时**才提示用户安装 Chrome/Edge 或运行 `npx playwright install chromium` |
-| **Effective HTML Skills** (`plannotator/effective-html`) | **可选配套**（第三方开源 Skill 集合）：`html-wireframe`（低保真结构探索）、`html-prototype`（可操作原型）、`html-diagram`（关系图）、`design-artifact`（视觉方向参考） | 在终端运行 `npx skills add plannotator/effective-html` 按需安装 |
 
 **处理规则**：
 - **无状态实时探测（不落盘本机环境缓存文件）**：每次开机现场毫秒级检查上述依赖，不在本机新建环境配置或缓存文件，避免产生垃圾数据与过期状态同步问题；不检查中文字体，也不在 S0 预检生图或多模态能力（生图能力延后至 S3 按需判断）；
@@ -148,7 +147,7 @@ description: >-
 
 ### S0 接单定界
 - **读**：本手册第 0 节；[01-接单与需求拆卡.md](./references/01-接单与需求拆卡.md) §1.1
-- **做**：对 2 项必选环境与 1 项可选配套做无状态实时检查（缺项先建议用户安装）；按 `01 §1.1` 三层顺序核查并确定「设计规范/截图」与「兼容 React 18 的前端元件库」；填《任务边界卡》（U3 产出形式延后至 S3 按宿主生图能力决定；不主动提议跳过 U3，仅用户主动明确要求跳过时记入覆盖表）；向非技术用户沟通时用通俗业务语言，不直甩内部代号。
+- **做**：对 2 项必选环境做无状态实时检查（缺项先建议用户安装）；按 `01 §1.1` 三层顺序核查并确定「设计规范/截图」与「兼容 React 18 的前端元件库」；填《任务边界卡》（U3 产出形式延后至 S3 按宿主生图能力决定；不主动提议跳过 U3，仅用户主动明确要求跳过时记入覆盖表）；向非技术用户沟通时用通俗业务语言，不直甩内部代号。
 - **出口**：环境依赖状态已确认（已就位，或已建议安装且用户拍板继续并记清 `UNKNOWN` 影响）；设计规范与元件库路线已确定；边界卡无空格，未知项写「待确认」并附问题。
 
 ### S1 读基线、建账（G0）
